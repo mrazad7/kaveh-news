@@ -45,14 +45,14 @@ active
                 <h2>داغ ترین خبر ها</h2>
             </div>
             <div class="testimonials-slider-two owl-carousel owl-theme pt-45">
-                <div class="testimonials-style">
+                @foreach ($posts as $post)
+                   <div class="testimonials-style">
                     <div class="row align-items-center">
                         <div class="col-lg-7">
                             <div class="testimonials-img">
                                 <img src="assets/img/testimonials/testimonials-style1.jpg" alt="Images">
                                 <div class="content">
-                                    <h3>Mary Marden</h3>
-                                    <span>New York City</span>
+                                    <h3>{{ $post->user->name }}</h3>
                                 </div>
                             </div>
                         </div>
@@ -61,17 +61,14 @@ active
                             <div class="testimonials-content">
                                 <i class="flaticon-left-quote"></i>
                                 <p>
-                                    You can easily make a good and easily the best service on
-                                    this agency. This is one of the best and crucial service into
-                                    the global world. We will start to make a communications
-                                    with this agency and saw that, this has made our all of the
-                                    problems in an easiest way.
+                                    {{ $post->description }}
                                 </p>
-                                <span>- New York City</span>
+                                <span>{{ $post->title }}</span>
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> 
+                @endforeach
             </div>
         </div>
     </div>
