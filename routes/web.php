@@ -18,3 +18,10 @@ Route::post('/sign-in' , [UserController::class, 'signIn'])->name('signIn');
 Route::get('/signOut' , [UserController::class, 'signOut'])->name('signOut');
 
 
+// News Feed Route 
+
+Route::get('/news', [PostController::class, 'news'])->name('news');
+Route::get('/add-news' ,[PostController::class, 'addNewPostGet'])->name('addNewPostGet');
+Route::post('add-news', [PostController::class, 'addNewNews'])->name('addNewNews');
+
+

@@ -79,13 +79,13 @@
                         <div class="collapse navbar-collapse mean-menu" id="navbarSupportedContent">
                             <ul class="navbar-nav m-auto">
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link @yield('main-page')">
+                                    <a href="{{ route('index') }}" class="nav-link @yield('main-page')">
                                         صفحه اصلی
                                     </a>
                                 </li>
 
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link @yield('last-news')">
+                                    <a href="{{ route('news') }}" class="nav-link @yield('last-news')">
                                         آخرین اخبار
                                     </a>
                                 </li>
@@ -114,12 +114,12 @@
                                     @auth
                                     <div class="nav-item dropdown d-flex align-items-center">
                                         <a href="#" class="nav-link dropdown-toggle rounded-pill" data-bs-toggle="dropdown">
-                                            <img class="rounded-circle me-lg-2 prof-image" src="{{ asset('assets/img/azad.jpg')}}" alt="" style="width: 40px; height: 40px;">
+                                            <img class="rounded-circle me-lg-2 prof-image" src="{{ asset('storage/' . auth()->user()->image()->first()->path )}}" alt="" style="width: 40px; height: 40px;">
                                             <span class="d-lg-inline-flex">{{ auth()->user()->name }}</span>
                                         </a>
                                         <div class="dropdown-menu text-start bg-light border-0 rounded-0 rounded-bottom m-0">
                                                 <a href="" class="dropdown-item d-flex align-items-center justify-content-between">نمایه من <i class="bx bx-user"></i></a>
-                                                <a href="" class="dropdown-item d-flex align-items-center justify-content-between">نوشتن خبر<i class="bx bx-plus"></i></a>
+                                                <a href="{{ route('addNewPostGet') }}" class="dropdown-item d-flex align-items-center justify-content-between">نوشتن خبر<i class="bx bx-plus"></i></a>
                                             <a href="{{ route('signOut') }}" class="dropdown-item d-flex align-items-center justify-content-between">خروج از حساب <i class="bx bx-log-out"></i></a>
                                         </div>
                                     </div>

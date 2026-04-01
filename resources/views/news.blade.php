@@ -9,6 +9,14 @@ active
 @endsection
 
 @section('content')
+@session('success')
+         <div class="pt-100 mt-100">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success')  .  auth()->user()->name  }} 
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+         </div>
+    @endsession
     <!-- Cart Section Area -->
     <div class="blog-area pt-100 pb-70">
         <div class="container">
@@ -16,33 +24,27 @@ active
                 <h2> اخبار افغانستان، منطقه و جهان</h2>
             </div>
             <div class="row pt-45">
-                <div class="col-lg-4 col-md-6">
-                    <div class="blog-item">
-                        <a href="blog-details.html">
-                            <img src="assets/img/blog/blog-item-img1.jpg" alt="Images" />
+                @foreach ($posts as $post)
+                    <div class="col-lg-4 col-md-6">
+                    <div class="blog-item" style="height: 450px">
+                        <a href="blog-details.html" style="width: 100%;height: 240px; overflow: hidden;">
+                            <img src="{{ asset('storage/' . $post->image()->first()->path) }}" alt="Images" class="prof-image"/>
                         </a>
                         <div class="content">
                             <ul>
-                                <li><i class="bx bx-calendar"></i>23 حمل 1405</li>
-                                <li><i class="bx bx-user"></i>29</li>
-                                <li><i class="bx bx-message-alt-dots"></i>15</li>
+                                <li><i class="bx bx-calendar"></i>{{ $post->created_at->diffForHumans() }}</li>
+                                <li><i class="bx bx-show"></i>{{ $post->veiw_count }}</li>
+                                <li><i class="bx bx-message-dots"></i>15</li>
                             </ul>
-                            <h3>
-                                <a href="blog-details.html">ایران به پایگاه امریکا در عراق حمله کرد</a>
-                            </h3>
-                            <p>
-                                طبق گزارشات در این حملات 340 سرباز امریکایی کشته و زخمی شدند
-                                یبششسیب
-                                بسیبشب
-                                بشسیب
-                                شسب
-                                ی
-                                ببشسیبکنشسیب یشنم یبشیتبش
-                            </p>
+                            <h4 class="text-dark">
+                                <a href="blog-details.html">{{ $post->title }}</a>
+                            </h4>
+                            <p>{{ Str::limit($post->description , 35, ' ...')}}</p>
                             <a href="blog-details.html" class="read-btn">جزئیات بیشتر</a>
                         </div>
                     </div>
                 </div>
+                @endforeach
             </div>
         </div>
     </div>

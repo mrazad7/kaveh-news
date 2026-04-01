@@ -35,7 +35,7 @@ active
                             ما با داشتن تیم مسلکی در صدر وبسایت های خبری کشور قرار داریم
                         </p>
                         <div class="banner-btn">
-                            <a href="#" class="default-btn btn-bg-two border-radius-50">دیدن تازه ترین ها</a>
+                            <a href="{{ route('news') }}" class="default-btn btn-bg-two border-radius-50">دیدن تازه ترین ها</a>
                         </div>
 
                         <div class="banner-shape">
