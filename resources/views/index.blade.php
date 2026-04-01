@@ -8,6 +8,9 @@ active
 @endsection
 
 @section('content')
+    @session('success')
+        <script>alert('{{ session('success') }}')</script>
+    @endsession
     <!-- Banner Area Two -->
     <div class="banner-area-two">
         <div class="container-fluid">

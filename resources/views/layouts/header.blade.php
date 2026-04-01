@@ -104,11 +104,26 @@
 
                             <div class="other-option">
                                 <div class="option-item d-in-line">
+                                    @guest
                                     <div class="menu-icon">
                                         <a href="{{ route('getSignIn') }}" class="burger-menu menu-icon-one d-in-line">
                                             <i class='bx bx-log-in'></i>
                                         </a>
                                     </div>
+                                    @endguest
+                                    @auth
+                                    <div class="nav-item dropdown d-flex align-items-center">
+                                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                            <img class="rounded-circle me-lg-2" src="{{ asset('assets/img/azad.jpg')}}" alt="" style="width: 40px; height: 40px;">
+                                            <span class="d-lg-inline-flex">{{ auth()->user()->name }}</span>
+                                        </a>
+                                        <div class="dropdown-menu text-start bg-light border-0 rounded-0 rounded-bottom m-0">
+                                                <a href="" class="dropdown-item d-flex align-items-center justify-content-between">نمایه من <i class="bx bx-user"></i></a>
+                                                <a href="" class="dropdown-item d-flex align-items-center justify-content-between">ایجاد آگهی <i class="bx bx-plus"></i></a>
+                                            <a href="" class="dropdown-item d-flex align-items-center justify-content-between">خروج از حساب <i class="bx bx-log-out"></i></a>
+                                        </div>
+                                    </div>
+                                    @endauth
                                 </div>
                             </div>
                         </div>

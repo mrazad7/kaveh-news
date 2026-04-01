@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Image;
 use App\Models\User;
+// use Illuminate\Container\Attributes\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -45,5 +47,26 @@ class UserController extends Controller
         $images->save();
 
         return redirect()->route('getSignIn')->with('success' ,'تبریک! حساب شما با موفقیت ایجاد شد');
+    }
+
+    public function signIn(Request $request){
+        // dd($request->all());
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+        
+        $user = User::where('email' , $request->email)->first();
+
+        if(!$user){
+            return redirect()->back()->with('error' , 'کاربر با این ایمیل موجود نیست');
+        }
+
+        if(!Hash::check($request->password , $user->password)){
+            return redirect()->back()->with('error' , 'رمز عبور درست نمیباشد!');
+        }
+        Auth::login($user);
+
+        return redirect()->route('index')->with('success' , "   خوش آمدید!" );
     }
 }

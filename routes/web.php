@@ -5,13 +5,14 @@ use App\Http\Controllers\UserController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/',[PostController::class, 'index']);
+Route::get('/',[PostController::class, 'index'])->name('index');
 
 // Auth Routes
 
 Route::get('/sign-up', [UserController::class , 'getSignUp'])->name('getSignUp');   // Get Methods
 Route::get('/sign-in', [UserController::class , 'getSignIn'])->name('getSignIn');
 
-Route::post('/sign-up', [UserController::class , 'signUp'])->name('signUp');  // Post Methods
+Route::post('/sign-up' , [UserController::class , 'signUp'])->name('signUp');  // Post Methods
+Route::post('/sign-in' , [UserController::class, 'signIn'])->name('signIn');
 
 
