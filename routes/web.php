@@ -15,4 +15,6 @@ Route::get('/sign-in', [UserController::class , 'getSignIn'])->name('getSignIn')
 Route::post('/sign-up' , [UserController::class , 'signUp'])->name('signUp');  // Post Methods
 Route::post('/sign-in' , [UserController::class, 'signIn'])->name('signIn');
 
+Route::get('/signOut' , [UserController::class, 'signOut'])->name('signOut');
+
 

@@ -9,7 +9,20 @@ active
 
 @section('content')
     @session('success')
-        <script>alert('{{ session('success') }}')</script>
+         <div class="pt-100 mt-100">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success')  .  auth()->user()->name  }} 
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+         </div>
+    @endsession
+    @session('success2')
+         <div class="pt-100 mt-100">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success')  . auth()->user()->name  }} 
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+         </div>
     @endsession
     <!-- Banner Area Two -->
     <div class="banner-area-two">

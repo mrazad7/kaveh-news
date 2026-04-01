@@ -24,7 +24,7 @@ class UserController extends Controller
 
         $request->validate([
             'name' => 'required|min:3',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:users,email',
             'password' => 'confirmed|min:2',
             'image' => 'required|image'
         ]);
@@ -68,5 +68,10 @@ class UserController extends Controller
         Auth::login($user);
 
         return redirect()->route('index')->with('success' , "   خوش آمدید!" );
+    }
+
+    public function signOut(){
+        Auth::logout();
+        return redirect()->back()->with('success2', 'از حساب خارج شدید');
     }
 }
