@@ -105,7 +105,7 @@
                             <div class="other-option">
                                 <div class="option-item d-in-line">
                                     <div class="menu-icon">
-                                        <a href="#" class="burger-menu menu-icon-one d-in-line">
+                                        <a href="{{ route('getSignIn') }}" class="burger-menu menu-icon-one d-in-line">
                                             <i class='bx bx-log-in'></i>
                                         </a>
                                     </div>

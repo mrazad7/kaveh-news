@@ -2,9 +2,48 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Image;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    //
+    public function getSignUp(){
+        return view('auth.sign-up');
+    }
+
+     public function getSignIn(){
+        return view('auth.sign-in');
+    }
+
+    public function signUp(Request $request){
+        // dd($request->all());
+
+        $request->validate([
+            'name' => 'required|min:3',
+            'email' => 'required|email',
+            'password' => 'confirmed|min:2',
+            'image' => 'required|image'
+        ]);
+        
+        $newUser = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password)
+        ]);
+
+        $path = null;
+        if($request->hasFile('image')){
+            $path = $request->file('image')->store('images','public');
+        }
+
+        $images = new Image();
+        $images->path = $path;
+        $images->imageable_id = $newUser->id;
+        $images->imageable_type = User::class;
+        $images->save();
+
+        return redirect()->route('getSignIn')->with('success' ,'تبریک! حساب شما با موفقیت ایجاد شد');
+    }
 }

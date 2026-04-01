@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8ff449f6f09d7364f39656e1bc4eec49",
+    "content-hash": "9a27557805fcbe5fb24c83a128e639c4",
     "packages": [
         {
             "name": "brick/math",
@@ -3289,6 +3289,53 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.9.2"
             },
             "time": "2025-12-14T04:43:48+00:00"
+        },
+        {
+            "name": "sadegh19b/laravel-persian-lang",
+            "version": "v2.1.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sadegh19b/laravel-persian-lang.git",
+                "reference": "0d2d5642c1122e6b3be4de0a197b46b66154f213"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sadegh19b/laravel-persian-lang/zipball/0d2d5642c1122e6b3be4de0a197b46b66154f213",
+                "reference": "0d2d5642c1122e6b3be4de0a197b46b66154f213",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Sadegh19b\\PersianLang\\PersianLangServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sadegh19b\\PersianLang\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Sadegh Barzegar",
+                    "email": "sadegh19b@gmail.com"
+                }
+            ],
+            "description": "Persian language files for Laravel",
+            "support": {
+                "issues": "https://github.com/sadegh19b/laravel-persian-lang/issues",
+                "source": "https://github.com/sadegh19b/laravel-persian-lang/tree/v2.1.2"
+            },
+            "time": "2025-12-16T22:21:36+00:00"
         },
         {
             "name": "symfony/clock",
