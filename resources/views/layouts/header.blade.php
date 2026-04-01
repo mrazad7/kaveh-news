@@ -91,13 +91,8 @@
                                 </li>
 
                                 <li class="nav-item">
-                                    <a href="about.html" class="nav-link @yield('about')">
+                                    <a href="{{ route('about') }}" class="nav-link @yield('about')">
                                         درباره ما
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="#" class="nav-link @yield('contact')">
-                                        تماس با ما
                                     </a>
                                 </li>
                             </ul>

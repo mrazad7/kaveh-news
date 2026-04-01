@@ -65,8 +65,8 @@ active
                    <div class="testimonials-style">
                     <div class="row align-items-center">
                         <div class="col-lg-7">
-                            <div class="testimonials-img">
-                                <img src="assets/img/testimonials/testimonials-style1.jpg" alt="Images">
+                            <div class="testimonials-img" style="width: 700px; height: 400px;">
+                                <img src="{{ asset('storage/' . $post->image()->first()->path) }}" alt="Images" class="prof-image">
                                 <div class="content">
                                     <h3>{{ $post->user->name }}</h3>
                                 </div>

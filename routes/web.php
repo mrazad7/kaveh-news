@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Controller;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use App\Models\User;
@@ -23,5 +24,9 @@ Route::get('/signOut' , [UserController::class, 'signOut'])->name('signOut');
 Route::get('/news', [PostController::class, 'news'])->name('news');
 Route::get('/add-news' ,[PostController::class, 'addNewPostGet'])->name('addNewPostGet');
 Route::post('add-news', [PostController::class, 'addNewNews'])->name('addNewNews');
+
+// About Route
+
+Route::get('/about',[PostController::class , 'about'])->name('about');
 
 

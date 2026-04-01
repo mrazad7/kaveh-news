@@ -49,4 +49,8 @@ class PostController extends Controller
 
         return redirect()->route('news')->with('success' , 'خبر جدید موفقانه ثبت شد');
     }
+
+    public function about(){
+        return view('about');
+    }
 }
