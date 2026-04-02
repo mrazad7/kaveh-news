@@ -11,42 +11,35 @@
             <div class="row">
                 <div class="col-lg-8">
                     <div class="blog-article">
-                        <div class="blog-article-img">
-                            <img src="assets/img/blog/blog-details-img1.jpg" alt="Images" />
+                        <div class="blog-article-img" style="width: 100%; height: 500px">
+                            <img src="{{ asset('storage/' . $post->image()->first()->path) }}" alt="Images" class="prof-image" />
                         </div>
 
                         <div class="blog-article-title">
-                            <h2>عنوان خبر در اینجا میباشد</h2>
+                            <h2>{{ $post->title }}</h2>
                             <ul>
                                 <li>
                                     <i class="bx bx-user"></i>
-                                    خیرالله آزاد
+                                    {{ $post->user->name }}
                                 </li>
                                 <li>
                                     <i class="bx bx-calendar"></i>
-                                    22 ثور 1404
+                                    {{ $post->created_at->diffForHumans() }}
                                 </li>
                                 <li>
                                     <i class="bx bx-show"></i>
-                                    223
+                                    {{ $post->veiw_count }}
+                                </li>
+                                <li>
+                                    <i class="bx bx-comment"></i>
+                                    {{ $post->veiw_count }}
                                 </li>
                             </ul>
                         </div>
 
                         <div class="article-content">
                             <p>
-                                اینجا توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا
-                                توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر
-                                میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا
-                                توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر
-                                میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا
-                                توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر
-                                میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا
-                                توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر
-                                میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا
-                                توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر
-                                میباشد اینجا توضیحات خبر میباشد اینجا توضیحات خبر میباشد اینجا
-                                توضیحات خبر میباشد
+                                {{ $post->description }}
                             </p>
                         </div>
 
@@ -74,7 +67,8 @@
                         <div class="comments-wrap">
                             <h3 class="title">نظریات کاربران</h3>
                             <ul>
-                                <li>
+                                {{-- @foreach ($comments as $comment) --}}
+                                    <li>
                                     <img src="assets/img/blog/blog-profile1.jpg" alt="Image" />
                                     <h3>مطیع الله زمردی</h3>
                                     <span> 13 جوزا 1405, 12:10 ب-ظ</span>
@@ -84,6 +78,7 @@
                                         تلفات بیشتر نشود
                                     </p>
                                 </li>
+                                {{-- @endforeach --}}
                             </ul>
                         </div>
                     </div>
@@ -92,22 +87,27 @@
                 <div class="col-lg-4">
                     <div class="side-bar-wrap">
                         <div class="side-bar-widget">
-                            <h3 class="title">آخرین خبر ها</h3>
+                            <h3 class="title">خبر های دیگر</h3>
                             <div class="widget-popular-post">
-                                <article class="item">
+                                @foreach ($otherPosts as $otherPost)
+                                 <article class="item">
                                     <a href="blog-details.html" class="thumb">
-                                        <span class="full-image cover bg1" role="img"></span>
+                                        <span class="full-image cover bg1" role="img" style="height: 50px">
+                                            <div class="" style="height: 50px">
+                                                <img src="{{ asset('storage/' . $otherPost->image()->first()->path) }}" class="prof-image">
+                                            </div>
+                                        </span>
                                     </a>
                                     <div class="info">
                                         <h4 class="title-text">
                                             <a href="blog-details.html">
-                                                خبر عاجل: انفجار شدید در کویته باعث چپه شدن دیگ دال شد
+                                            {{ $otherPost->title }}
                                             </a>
                                         </h4>
                                         <ul>
                                             <li>
                                                 <i class="bx bx-show-alt"></i>
-                                                29
+                                                {{ $otherPost->veiw_count }}
                                             </li>
                                             <li>
                                                 <i class="bx bx-message-square-detail"></i>
@@ -115,7 +115,8 @@
                                             </li>
                                         </ul>
                                     </div>
-                                </article>
+                                </article>   
+                                @endforeach
                             </div>
                         </div>
                     </div>

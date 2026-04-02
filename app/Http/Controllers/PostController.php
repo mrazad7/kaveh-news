@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Models\Image;
 use App\Models\Post;
 use App\Models\User;
@@ -11,12 +12,12 @@ use Illuminate\Support\Facades\Auth;
 class PostController extends Controller
 {
     public function index(){
-        $posts = Post::all();
+        $posts = Post::orderBy('veiw_count','desc')->take(5)->get();
         return view('index' , compact('posts'));
     }
     
     public function news(){
-        $posts = Post::all();
+        $posts = Post::orderBy('created_at','desc')->paginate(9);
         return view('news' , compact('posts'));
     }
 
@@ -52,5 +53,13 @@ class PostController extends Controller
 
     public function about(){
         return view('about');
+    }
+
+     public function single($id){
+        $otherPosts = Post::orderBy('veiw_count', 'desc')->take(7)->get();
+        $post = Post::findOrFail($id);
+        // $comments = Comment::find($id,'post_id');
+        $post->increment('veiw_count');
+        return view('news.single', compact('post','otherPosts','comments'));
     }
 }

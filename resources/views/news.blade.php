@@ -40,12 +40,13 @@ active
                                 <a href="blog-details.html">{{ $post->title }}</a>
                             </h4>
                             <p>{{ Str::limit($post->description , 35, ' ...')}}</p>
-                            <a href="blog-details.html" class="read-btn">جزئیات بیشتر</a>
+                            <a href="{{ route('single' , ['id' => $post->id]) }}" class="read-btn">جزئیات بیشتر</a>
                         </div>
                     </div>
                 </div>
                 @endforeach
             </div>
+            {{ $posts->links() }}
         </div>
     </div>
 

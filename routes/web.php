@@ -25,6 +25,10 @@ Route::get('/news', [PostController::class, 'news'])->name('news');
 Route::get('/add-news' ,[PostController::class, 'addNewPostGet'])->name('addNewPostGet');
 Route::post('add-news', [PostController::class, 'addNewNews'])->name('addNewNews');
 
+// Single news Route
+
+Route::get('/news/{id}' , [PostController::class, 'single'])->name('single');
+
 // About Route
 
 Route::get('/about',[PostController::class , 'about'])->name('about');
