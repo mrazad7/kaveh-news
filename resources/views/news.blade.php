@@ -34,7 +34,6 @@ active
                             <ul>
                                 <li><i class="bx bx-calendar"></i>{{ $post->created_at->diffForHumans() }}</li>
                                 <li><i class="bx bx-show"></i>{{ $post->veiw_count }}</li>
-                                <li><i class="bx bx-message-dots"></i>15</li>
                             </ul>
                             <h4 class="text-dark">
                                 <a href="blog-details.html">{{ $post->title }}</a>

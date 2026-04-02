@@ -32,7 +32,7 @@
                                 </li>
                                 <li>
                                     <i class="bx bx-comment"></i>
-                                    {{ $post->veiw_count }}
+                                    {{ $commentCount }}
                                 </li>
                             </ul>
                         </div>
@@ -66,20 +66,20 @@
 
                         <div class="comments-wrap">
                             <h3 class="title">نظریات کاربران</h3>
+                            @if ($commentCount)
                             <ul>
-                                {{-- @foreach ($comments as $comment) --}}
+                                @foreach ($comments as $comment)
                                     <li>
-                                    <img src="assets/img/blog/blog-profile1.jpg" alt="Image" />
-                                    <h3>مطیع الله زمردی</h3>
-                                    <span> 13 جوزا 1405, 12:10 ب-ظ</span>
-                                    <p>
-                                        خبر شوکه کننده یی است امید وارم کسی آسیب ندیده باشد خداوند
-                                        متعال خیر نصیب کند دولت باید در زمینه توجه جدی کند تا آمار
-                                        تلفات بیشتر نشود
-                                    </p>
+                                    <img src="{{ asset('storage/'.$comment->user->image()->first()->path) }}" width="50px" height="50px"/>
+                                    <h3>{{ $comment->user->name }}</h3>
+                                    <span>{{ $comment->created_at->diffForHumans() }}</span>
+                                    <p>{{ $comment->body }}</p>
                                 </li>
-                                {{-- @endforeach --}}
+                                @endforeach
                             </ul>
+                            @else
+                            <h3>هیچ نظری نیست!</h3>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                                             </li>
                                             <li>
                                                 <i class="bx bx-message-square-detail"></i>
-                                                15
+                                                {{ $commentCount }}
                                             </li>
                                         </ul>
                                     </div>

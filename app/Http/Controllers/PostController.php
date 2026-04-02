@@ -58,8 +58,9 @@ class PostController extends Controller
      public function single($id){
         $otherPosts = Post::orderBy('veiw_count', 'desc')->take(7)->get();
         $post = Post::findOrFail($id);
-        // $comments = Comment::find($id,'post_id');
+        $comments = Comment::where('post_id',$id)->get();
+        $commentCount = Comment::where('post_id',$id)->count();
         $post->increment('veiw_count');
-        return view('news.single', compact('post','otherPosts','comments'));
+        return view('news.single', compact('post','otherPosts','comments','commentCount'));
     }
 }
